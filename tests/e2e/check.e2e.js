@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { setup, started, SHOTS } from './harness.js';
+const openCheck = async (page) => { await started(page); await page.evaluate(() => window.__wgApp.pane.go('settings', 'check')); await page.waitForFunction(() => !!window.__wgApp.check); };
 
 let t;
 before(async () => { t = await setup(); fs.mkdirSync(SHOTS, { recursive: true }); });
@@ -11,11 +12,11 @@ after(async () => { await t.close(); });
 test('inside Word: live count follows typing, events are seen, report has numbers only', async () => {
   const ctx = await t.context();
   const page = await t.open(ctx, 'taskpane.html', { text: 'alpha beta gamma secretword', notes: 'one two' });
-  await started(page);
-  await page.waitForSelector('.figure-n');
-  assert.equal(await page.textContent('.figure-n'), '6');
+  await openCheck(page);
+  await page.waitForSelector('.check-host .figure-n');
+  assert.equal(await page.textContent('.check-host .figure-n'), '6');
   await page.evaluate(() => window.__fake.type(10));
-  await page.waitForFunction(() => document.querySelector('.figure-n').textContent === '16');
+  await page.waitForFunction(() => document.querySelector('.check-host .figure-n').textContent === '16');
   await page.fill('#chk-status', '16');
   await page.waitForSelector('.note.is-ok');
   const report = await page.evaluate(() => window.__wgApp.check.report());
@@ -36,10 +37,10 @@ test('two panels see each other; storage survives a reload', async () => {
   const ctx = await t.context();
   const a = await t.open(ctx, 'taskpane.html', { text: 'one two' });
   const b = await t.open(ctx, 'taskpane.html', { text: 'three' });
-  await started(a); await started(b);
+  await openCheck(a); await openCheck(b);
   await a.waitForFunction(() => window.__wgApp.check.state.panes === 2, null, { timeout: 10000 });
   await b.close();
-  await a.reload(); await started(a);
+  await a.reload(); await openCheck(a);
   assert.equal(await a.evaluate(() => window.__wgApp.check.state.storage.restartOk), true);
   await ctx.close();
 });
@@ -47,7 +48,7 @@ test('two panels see each other; storage survives a reload', async () => {
 test('pop-out window opens, reads storage and exchanges messages; marker test restores the document', async () => {
   const ctx = await t.context();
   const page = await t.open(ctx, 'taskpane.html', { text: 'one two' });
-  await started(page);
+  await openCheck(page);
   const [popup] = await Promise.all([ctx.waitForEvent('page'), page.getByRole('button', { name: 'Test the window' }).click()]);
   await page.waitForFunction(() => { const d = window.__wgApp.check.state.dialog; return d.seesStorage && d.messageUp && d.messageDown; });
   await Promise.all([popup.waitForEvent('close'), popup.getByRole('button', { name: 'Close' }).click()]);
@@ -70,8 +71,8 @@ test('slow Word start-up is never mistaken for a browser', async () => {
 test('old Word without change events or notes still counts', async () => {
   const ctx = await t.context();
   const page = await t.open(ctx, 'taskpane.html', { text: 'a b c', notes: 'x y', sets: { WordApi: 1.3, DialogApi: 1.1 } });
-  await started(page);
-  await page.waitForFunction(() => document.querySelector('.figure-n')?.textContent === '3');
+  await openCheck(page);
+  await page.waitForFunction(() => document.querySelector('.check-host .figure-n')?.textContent === '3');
   const rep = await page.evaluate(() => window.__wgApp.check.report());
   assert.match(rep, /events registered=no/);
   assert.match(rep, /count\.final words=n\/a/);
@@ -92,12 +93,12 @@ test('browser: real Office library gives browser mode; blocked library too', asy
 test('a read failure is explained and recovers', async () => {
   const ctx = await t.context();
   const page = await t.open(ctx, 'taskpane.html', { text: 'a b c' });
-  await started(page);
-  await page.waitForSelector('.figure-n');
+  await openCheck(page);
+  await page.waitForSelector('.check-host .figure-n');
   await page.evaluate(() => { window.__fake.failNext(1); });
   await page.getByRole('button', { name: 'Recount now' }).click();
-  await page.waitForFunction(() => !!document.querySelector('.figure-n, .note.is-bad'));
+  await page.waitForFunction(() => !!document.querySelector('.check-host .figure-n, .check-host .note.is-bad'));
   await page.getByRole('button', { name: /Recount now|Try again/ }).first().click();
-  await page.waitForSelector('.figure-n');
+  await page.waitForSelector('.check-host .figure-n');
   await ctx.close();
 });

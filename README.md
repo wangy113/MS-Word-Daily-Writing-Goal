@@ -7,9 +7,9 @@ A daily word-count goal tracker for Microsoft Word on Windows, built as an Offic
 
 Your word counts and history stay on your own PC. This repository and its website contain only the program.
 
-## Status
+## What it does
 
-Stage 1 (this version) installs the add-in and runs **Check my setup**, which measures how the tracker behaves in your Word and produces a numbers-only report. The tracker itself (targets, deadline pacing, history, streaks, sprints, dashboard) follows as an automatic update, with no reinstall.
+A daily target (a fixed number, or worked out from a total and a due date), live counting across your Word documents, history and streaks, timed sprints, a dashboard, and backup into a Word document. See the help page for the counting rules.
 
 ## Layout
 

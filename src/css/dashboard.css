@@ -1,3 +1,18 @@
 @import "./base.css";
-#app { max-width: 1100px; margin: 0 auto; padding: 24px; }
+html { font-size: 15px; }
+#app { max-width: 1180px; margin: 0 auto; padding: 24px 28px 48px; }
 .dash-check { display: grid; gap: 12px; justify-items: start; }
+.dash { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; }
+.dash > * { min-width: 0; }
+.dash-top, .tiles, .panel.wide, .dash > .note { grid-column: 1 / -1; }
+.dash-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.dash-top h1 { font: 400 2rem/1.1 var(--figure); letter-spacing: -0.01em; }
+.tiles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
+.tile { display: grid; align-content: start; padding: 0 12px; border-left: 1px solid var(--rule); }
+.tile:first-child { border-left: 0; padding-left: 0; }
+.tile-n { font: 400 2.1rem/1.1 var(--figure); font-variant-numeric: lining-nums; }
+.tile-l { color: var(--ink-2); }
+.panel h2 { margin-bottom: 2px; }
+.panel .chart { margin-top: 10px; }
+.tall { max-height: 320px; overflow-y: auto; }
+@media (max-width: 760px) { .dash { grid-template-columns: 1fr; } .tiles { grid-template-columns: repeat(2, 1fr); gap: 14px 0; } .tile:nth-child(odd) { border-left: 0; padding-left: 0; } }
