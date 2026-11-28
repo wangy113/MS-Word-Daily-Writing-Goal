@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "allowJs": true, "checkJs": false, "noEmit": true, "strict": false, "target": "ES2020",
+    "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2022", "DOM"], "types": ["office-js"], "skipLibCheck": true
+  },
+  "include": ["src/js/office/host-word.js"]
+}

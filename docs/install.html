@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Writing Goal</title>
+<link rel="icon" href="assets/icon-32.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main>
+<header class="site"><img src="assets/icon-80.png" alt=""><a href="index.html">Writing Goal</a>
+<nav class="site"><a href="install.html">Install</a><a href="help.html">Help</a><a href="taskpane.html">Open in browser</a></nav></header>
+<h1>Install Writing Goal in Word</h1>
+<p class="lede">For Word on Windows. It takes about three minutes and needs no administrator rights.</p>
+<div class="note warn"><strong>On a work or university PC?</strong> The quick install below uses a per-user mechanism that Microsoft documents for loading add-ins. It changes nothing outside your own user account, but some IT departments have rules about adding software yourself. If you are unsure, use <a href="#it">the note for IT</a> instead: that is the sanctioned route.</div>
+
+<h2 id="a">Route A: quick install</h2>
+<ol>
+<li>Close Word.</li>
+<li>Open the Start menu, type <strong>PowerShell</strong>, and open <strong>Windows PowerShell</strong> (the ordinary one, not &ldquo;as administrator&rdquo;).</li>
+<li>Press <strong>Copy</strong> below, click in the blue PowerShell window, right-click to paste, and press Enter.</li>
+</ol>
+<p><button class="copy" data-copy="ps">Copy</button></p>
+<pre id="ps"><code>&amp; {
+  $id   = '2a26a684-2e00-4043-969f-f8b3d3d51f7b'
+  $dir  = Join-Path $env:LOCALAPPDATA 'WritingGoal'
+  $file = Join-Path $dir 'manifest.xml'
+  $key  = 'HKCU:\Software\Microsoft\Office\16.0\WEF\Developer'
+  try {
+    New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    try { [Net.ServicePointManager]::SecurityProtocol = 'Tls12' } catch {}
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://wangy113.github.io/MS-Word-Daily-Writing-Goal/manifest.xml' -OutFile $file
+    if ((Get-Content -Raw $file) -notmatch $id) { throw 'the downloaded file is not the Writing Goal file' }
+    Write-Host 'OK  1/2  Saved the add-in file' -ForegroundColor Green
+  } catch { Write-Host "FAILED 1/2  $($_.Exception.Message)" -ForegroundColor Red; return }
+  try {
+    if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
+    Set-ItemProperty -Path $key -Name $id -Value $file -Type String
+    if ((Get-ItemProperty -Path $key).$id -ne $file) { throw 'the entry was not written' }
+    Write-Host 'OK  2/2  Told Word where to find it' -ForegroundColor Green
+    Write-Host 'Now open Word and look for Writing Goal on the Home tab.'
+  } catch { Write-Host "FAILED 2/2  $($_.Exception.Message)" -ForegroundColor Red }
+}</code></pre>
+<p>You should see two green lines starting with <strong>OK</strong>. Then:</p>
+<ol start="4">
+<li>Open Word and open any document.</li>
+<li>On the <strong>Home</strong> tab, at the right-hand end, click <strong>Writing Goal</strong>. The panel opens on the right.</li>
+</ol>
+<div class="note"><strong>What that did.</strong> It saved one small file, <code>manifest.xml</code>, in your user profile, and added one entry to your own area of the Windows registry telling Word to load it. Nothing else. <a href="#remove">How to undo it</a>.</div>
+
+<h3>If PowerShell is blocked</h3>
+<p>Open the Start menu, type <strong>cmd</strong>, open <strong>Command Prompt</strong>, and paste these three lines one at a time:</p>
+<p><button class="copy" data-copy="cmd">Copy</button></p>
+<pre id="cmd"><code>mkdir "%LOCALAPPDATA%\WritingGoal"
+curl -L -o "%LOCALAPPDATA%\WritingGoal\manifest.xml" https://wangy113.github.io/MS-Word-Daily-Writing-Goal/manifest.xml
+reg add "HKCU\Software\Microsoft\Office\16.0\WEF\Developer" /v 2a26a684-2e00-4043-969f-f8b3d3d51f7b /t REG_SZ /d "%LOCALAPPDATA%\WritingGoal\manifest.xml" /f</code></pre>
+
+<h3>How to tell it did not work</h3>
+<p>A minute after reopening Word there is no <strong>Writing Goal</strong> button at the right-hand end of the Home tab. In that case your PC does not allow this route. Go to route B or C, and <a href="taskpane.html">use the browser version</a> in the meantime.</p>
+
+<h2 id="after">After installing: run the check</h2>
+<ol>
+<li>In the panel, look at <strong>Check my setup</strong>. Type the word count shown at the bottom-left of the Word window into the box.</li>
+<li>Type a few words in your document and watch the number follow.</li>
+<li>Press the test buttons, then <strong>Copy report</strong>, and paste the report into your chat with Claude.</li>
+</ol>
+
+<h2 id="b">Route B: a shared folder</h2>
+<p>This is Microsoft&rsquo;s own method. It needs a network folder you can open, such as a university network drive.</p>
+<ol>
+<li>Save <a href="manifest.xml" download>manifest.xml</a> into a folder on the network drive.</li>
+<li>Find the folder&rsquo;s network address: open Command Prompt, type <code>net use</code>, and note the address beginning with <code>\\</code> next to your drive letter.</li>
+<li>In Word: <strong>File &gt; Options &gt; Trust Center &gt; Trust Center Settings &gt; Trusted Add-in Catalogs</strong>.</li>
+<li>Paste the address into <strong>Catalog Url</strong>, choose <strong>Add catalog</strong>, tick <strong>Show in Menu</strong>, choose OK, and restart Word.</li>
+<li><strong>Home &gt; Add-ins &gt; Advanced &gt; SHARED FOLDER</strong>, pick Writing Goal, choose <strong>Add</strong>.</li>
+</ol>
+<p>If the Catalog Url box is greyed out, your organization has locked this setting. Use route C.</p>
+
+<h2 id="it">Route C: ask IT to add it</h2>
+<p>IT can make Writing Goal appear in your Word without any of the steps above. Copy this note:</p>
+<p><button class="copy" data-copy="itnote">Copy</button></p>
+<pre id="itnote"><code>Hello,
+
+Could you deploy a small Office Add-in for Word to my account?
+
+Manifest (XML, add-in only): https://wangy113.github.io/MS-Word-Daily-Writing-Goal/manifest.xml
+Deploy via: Microsoft 365 admin center &gt; Settings &gt; Integrated apps &gt; Upload custom apps &gt; Office Add-in, assigned to me only.
+
+What it is: "Writing Goal", a task pane that shows a daily word-count target.
+What it reads: the word count of the open document (permission ReadWriteDocument, used to read the text length and, if I allow it, to save a small marker so the pane reopens with that document).
+Where data goes: nowhere. It has no server, no sign-in, no analytics and no third-party code. Counts are kept in the add-in's local browser storage on my PC.
+Hosting: static files on GitHub Pages; source at https://github.com/wangy113/MS-Word-Daily-Writing-Goal
+
+Thank you.</code></pre>
+<p>It can take up to a day to appear after IT adds it.</p>
+
+<h2 id="d">Route D: use it in the browser</h2>
+<p><a href="taskpane.html">Open Writing Goal in your browser</a> and bookmark it. It cannot read Word, so you type your word counts in yourself, but targets, history and streaks all work. Its numbers are kept separately from the Word version.</p>
+
+<h2 id="update">Updates</h2>
+<p>Updates arrive by themselves. To get one straight away, press <strong>Reload</strong> at the bottom of the panel.</p>
+
+<h2 id="remove">Remove it</h2>
+<p>Make a backup first if you want to keep your history (Settings &gt; Backup). Close Word, then paste this into Command Prompt:</p>
+<p><button class="copy" data-copy="undo">Copy</button></p>
+<pre id="undo"><code>reg delete "HKCU\Software\Microsoft\Office\16.0\WEF\Developer" /v 2a26a684-2e00-4043-969f-f8b3d3d51f7b /f
+rmdir /s /q "%LOCALAPPDATA%\WritingGoal"</code></pre>
+<footer>Writing Goal keeps your numbers on your own computer. This site holds only the program. <a href="help.html#privacy">Privacy</a></footer>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

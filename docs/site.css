@@ -1,0 +1,31 @@
+:root { --paper:#fff; --wash:#f2f4f8; --rule:#d5dbe6; --ink:#1b2333; --ink-2:#55607a; --blue:#2f4fb5; --blue-wash:#e8edfb; --go:#0f7b6c; --go-wash:#e2f3ef; --warn-wash:#fdf1dc; }
+@media (prefers-color-scheme: dark) { :root { --paper:#1f2126; --wash:#2a2d35; --rule:#3d4250; --ink:#eef1f6; --ink-2:#a9b2c4; --blue:#a8b9ff; --blue-wash:#2a3353; --go:#56c9b4; --go-wash:#1d3a36; --warn-wash:#3d321c; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+header.site { display: flex; align-items: center; gap: .75rem; margin-bottom: 2rem; }
+header.site img { width: 40px; height: 40px; }
+header.site a { color: inherit; text-decoration: none; font-weight: 600; }
+nav.site { margin-left: auto; display: flex; gap: 1rem; font-size: .95rem; }
+nav.site a { color: var(--blue); font-weight: 400; }
+h1 { font: 400 2.6rem/1.1 "Sitka Display", Cambria, Georgia, serif; letter-spacing: -.02em; margin: 0 0 .75rem; }
+h2 { font-size: 1.3rem; margin: 2.5rem 0 .5rem; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+p, li { max-width: 68ch; }
+a { color: var(--blue); }
+.lede { font-size: 1.15rem; color: var(--ink-2); }
+ol, ul { padding-left: 1.3rem; }
+li { margin: .35rem 0; }
+pre { background: var(--wash); border: 1px solid var(--rule); border-radius: 6px; padding: .8rem 1rem; overflow-x: auto; font: .85rem/1.5 Consolas, "Cascadia Mono", monospace; margin: .5rem 0; }
+code { font: .9em Consolas, "Cascadia Mono", monospace; background: var(--wash); padding: .05em .3em; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+.copy { font: inherit; font-size: .9rem; font-weight: 600; color: var(--paper); background: var(--blue); border: 0; border-radius: 6px; padding: .4rem .8rem; cursor: pointer; }
+.btn { display: inline-block; font-weight: 600; color: var(--paper); background: var(--blue); border-radius: 6px; padding: .55rem 1rem; text-decoration: none; margin: .25rem .5rem .25rem 0; }
+.btn.plain { background: none; color: var(--blue); border: 1px solid var(--rule); }
+.note { background: var(--wash); border-left: 3px solid var(--rule); padding: .7rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.note.warn { background: var(--warn-wash); border-color: #c98a1a; }
+.note.ok { background: var(--go-wash); border-color: var(--go); }
+table { border-collapse: collapse; margin: .75rem 0; width: 100%; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+footer { margin-top: 3rem; color: var(--ink-2); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }

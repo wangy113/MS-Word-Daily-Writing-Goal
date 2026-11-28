@@ -1,0 +1,22 @@
+@import "./base.css";
+#app { max-width: 520px; margin: 0 auto; padding: 0 14px 20px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0 10px; border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: var(--paper); z-index: 2; }
+.chip { font-size: 0.86rem; color: var(--go); background: var(--go-wash); padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+:root[data-mode="standalone"] .chip { color: var(--warn); background: var(--warn-wash); }
+.banner { margin: 12px 0 0; padding: 9px 11px; background: var(--blue-wash); border-radius: var(--r); font-size: 0.93rem; }
+.card { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.card > h2 + .lede, .card > h3 + .quiet { margin-top: 2px; }
+.card > h3 { margin-bottom: 4px; }
+.field-row { margin: 14px 0 10px; display: grid; gap: 4px; }
+.field-row label { font-weight: 600; }
+.check-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.check-row { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 9px 0; border-top: 1px solid var(--rule); }
+.check-row:first-child { border-top: 0; }
+.check-mark { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 0.86rem; font-weight: 700; background: var(--wash); color: var(--ink-2); margin-top: 1px; }
+.is-ok > .check-mark { background: var(--go); color: var(--paper); }
+.is-bad > .check-mark { background: var(--bad); color: var(--paper); }
+.check-body { display: grid; gap: 1px; justify-items: start; }
+.report { width: 100%; font: 0.86rem/1.4 Consolas, "Cascadia Mono", monospace; color: var(--ink); background: var(--wash); border: 1px solid var(--rule); border-radius: var(--r); padding: 8px; margin: 8px 0; resize: vertical; white-space: pre; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.foot { display: flex; align-items: center; gap: 4px; padding-top: 12px; }
+.foot .quiet { margin-right: auto; }

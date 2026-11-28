@@ -1,0 +1,21 @@
+{
+  "name": "writing-goal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily word-count goal tracker for Microsoft Word (Office Add-in). Data stays on your PC.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:tz": "TZ=Europe/London node --test \"tests/unit/*.test.js\" && TZ=America/New_York node --test \"tests/unit/*.test.js\" && TZ=Pacific/Auckland node --test \"tests/unit/*.test.js\"",
+    "e2e": "node --test --test-concurrency=1 \"tests/e2e/*.e2e.js\"",
+    "check": "tsc -p tsconfig.json && node --test tests/manifest.test.js tests/site.test.js"
+  },
+  "devDependencies": {
+    "@types/office-js": "1.0.618",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}
